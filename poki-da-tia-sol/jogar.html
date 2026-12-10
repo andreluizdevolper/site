@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jogar — Poki da Tia Sol</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%80%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/login.css">
+  <link rel="stylesheet" href="css/jogos.css">
+  <link rel="stylesheet" href="css/responsivo.css">
+</head>
+<body class="tela-jogo">
+  <header class="topo">
+    <h1 id="tituloJogo">Carregando…</h1>
+    <div class="status-jogo">
+      <span id="relogio" class="chip-status" title="Tempo jogado nesta partida">⏱ 00:00</span>
+      <span id="estadoJogo" class="chip-status" aria-live="polite"></span>
+    </div>
+    <a id="btnVoltar" href="jogos.html" class="botao botao-contorno">← Voltar aos jogos</a>
+  </header>
+  <p id="erro" class="mensagem erro" hidden></p>
+  <iframe id="quadroJogo" title="Jogo" sandbox="allow-scripts allow-forms" hidden></iframe>
+
+  <div id="dialogoPresenca" class="sobreposicao" hidden>
+    <div class="caixa-dialogo">
+      <h2>Ainda está jogando?</h2>
+      <p>Faz um tempo que não vemos você por aqui. Se não responder, a partida será encerrada.</p>
+      <button id="btnEstouAqui" class="botao botao-principal">Sim, estou aqui!</button>
+    </div>
+  </div>
+  <div id="dialogoEncerrada" class="sobreposicao" hidden>
+    <div class="caixa-dialogo">
+      <h2>Partida encerrada</h2>
+      <p>Encerramos porque ficou um tempo sem jogar.</p>
+      <button id="btnNovaPartida" class="botao botao-principal">Começar nova partida</button>
+      <a href="jogos.html" class="botao botao-contorno mt-10">Voltar aos jogos</a>
+    </div>
+  </div>
+  <script type="module" src="js/jogar.js"></script>
+</body>
+</html>

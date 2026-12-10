@@ -1,0 +1,38 @@
+/* Painel da professora */
+.menu-admin { display: flex; gap: 8px; }
+.menu-admin a { padding: 6px 16px; border-radius: 999px; background: var(--roxo-claro); color: var(--roxo); font-weight: 800; text-decoration: none; }
+.menu-admin a.ativo { background: var(--roxo); color: var(--branco); }
+.painel { background: var(--branco); border: 3px solid var(--roxo-borda); border-radius: 24px; padding: 18px; margin-bottom: 20px; }
+.painel h2 { margin: 0 0 12px; color: var(--roxo); font-size: 1.3rem; }
+.form-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.form-grade label { display: flex; flex-direction: column; gap: 4px; font-weight: 800; font-size: .95rem; }
+.form-grade .largo { grid-column: 1 / -1; }
+.form-grade input[type=text], .form-grade input[type=url], .form-grade select, .form-grade textarea {
+  font: inherit; font-weight: 600; padding: 8px 12px; border: 2px solid var(--roxo-borda); border-radius: 14px; background: var(--roxo-claro); color: var(--roxo);
+}
+.form-grade .marcar { flex-direction: row; align-items: center; gap: 8px; }
+.form-grade .marcar input { width: 20px; height: 20px; accent-color: var(--roxo); }
+.form-botoes { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+.form-botoes .botao { width: auto; padding: 8px 24px; font-size: 1rem; }
+.tabela-rolagem { overflow-x: auto; }
+table.tabela { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.tabela th, .tabela td { text-align: left; padding: 8px 10px; border-bottom: 2px solid var(--roxo-claro); vertical-align: middle; }
+.tabela th { color: var(--roxo); }
+.etiqueta { display: inline-block; padding: 1px 10px; border-radius: 999px; font-weight: 800; font-size: .8rem; }
+.etiqueta.on { background: #e8f9d0; color: #3d6b00; } .etiqueta.off { background: #ffe4ee; color: #b0124f; }
+.acoes { display: flex; gap: 6px; flex-wrap: wrap; }
+.mini { border: 2px solid var(--roxo); background: var(--branco); color: var(--roxo); font: inherit; font-weight: 800; font-size: .85rem; border-radius: 999px; padding: 2px 12px; cursor: pointer; }
+.mini.perigo { border-color: #b0124f; color: #b0124f; }
+
+.lista-simples { list-style: none; padding: 0; margin: 0; }
+.lista-simples li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 6px 0; border-bottom: 2px solid var(--roxo-claro); }
+.tabela select { font: inherit; font-size: .9rem; border: 2px solid var(--roxo-borda); border-radius: 12px; padding: 2px 6px; background: var(--roxo-claro); color: var(--roxo); }
+.tabela small { color: #7c4fb0; }
+
+/* Relatórios */
+.grafico { position: relative; height: 300px; }
+.grade-graficos { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+.grade-graficos .painel { margin-bottom: 0; }
+.cabecalho-painel { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.cabecalho-painel h2 { margin: 0; }
+.cabecalho-painel .mini { padding: 4px 14px; }

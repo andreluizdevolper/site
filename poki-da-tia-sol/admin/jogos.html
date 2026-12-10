@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gerenciar jogos — Poki da Tia Sol</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%80%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/login.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/responsivo.css">
+</head>
+<body class="com-rodape">
+  <header class="topo">
+    <h1>Painel da Professora</h1>
+    <nav class="menu-admin">
+      <a href="dashboard.html">Resumo</a>
+      <a href="alunos.html">Alunos</a>
+      <a href="historico.html">Histórico</a>
+      <a href="relatorios.html">Relatórios</a>
+      <a class="ativo" href="jogos.html">Jogos</a>
+      <a href="../jogos.html">Ver vitrine</a>
+    </nav>
+    <button id="btnSair" class="botao botao-contorno">Sair</button>
+  </header>
+  <main class="conteudo">
+    <section class="painel">
+      <h2 id="tituloForm">Adicionar jogo</h2>
+      <form id="formJogo" class="form-grade" novalidate>
+        <label>Nome do jogo<input id="nome" type="text" maxlength="80" required></label>
+        <label>Categoria<select id="categoria" required></select></label>
+        <label class="largo">Descrição curta (até 300 caracteres)<textarea id="descricao" rows="2" maxlength="300"></textarea></label>
+        <label>Arquivo ou endereço do jogo<input id="caminho" type="text" placeholder="jogos/tabuada/index.html" required></label>
+        <label>Imagem de capa (opcional)<input id="imagem" type="text" placeholder="img/capa.png ou https://..."></label>
+        <label class="marcar"><input id="ativo" type="checkbox" checked> Jogo ativo (visível para os alunos)</label>
+        <label class="marcar"><input id="destaque" type="checkbox"> Mostrar em destaque</label>
+        <p id="mensagem" class="mensagem largo" role="alert" hidden></p>
+      </form>
+      <div class="form-botoes">
+        <button type="submit" form="formJogo" id="btnSalvar" class="botao botao-principal">Salvar jogo</button>
+        <button type="button" id="btnCancelar" class="botao botao-contorno" hidden>Cancelar edição</button>
+      </div>
+    </section>
+
+    <section class="painel">
+      <h2>Jogos cadastrados</h2>
+      <div class="tabela-rolagem">
+        <table class="tabela">
+          <thead><tr><th>Jogo</th><th>Categoria</th><th>Status</th><th>Destaque</th><th>Ações</th></tr></thead>
+          <tbody id="corpoTabela"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer class="rodape-site">© 2026 — Todos os direitos reservados. Desenvolvido por André Luiz.</footer>
+  <script type="module" src="../js/admin-jogos.js"></script>
+</body>
+</html>

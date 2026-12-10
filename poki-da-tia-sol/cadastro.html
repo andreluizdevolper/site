@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Criar conta — Poki da Tia Sol</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%80%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/login.css">
+  <link rel="stylesheet" href="css/responsivo.css">
+</head>
+<body>
+  <main class="tela-login">
+    <span class="deco deco-mais">+</span><span class="deco deco-vezes">×</span>
+    <span class="deco deco-div">÷</span><span class="deco deco-menos">−</span><span class="deco deco-raiz">√</span>
+
+    <section class="cartao">
+      <h1 class="aba-titulo">Criar conta</h1>
+
+      <form id="formCadastro" novalidate>
+        <div class="campo"><span>🙂</span>
+          <input id="nome" type="text" placeholder="Seu nome" maxlength="80" autocomplete="name" required>
+        </div>
+        <div class="campo"><span>👤</span>
+          <input id="nomeUsuario" type="text" placeholder="Nome de usuário" maxlength="20" autocomplete="username" autocapitalize="none" required>
+        </div>
+        <p class="dica">De 3 a 20 caracteres: letras minúsculas, números, ponto ou _ (sem espaços).</p>
+        <div class="campo"><span>✉️</span>
+          <input id="email" type="email" placeholder="E-mail (opcional)" autocomplete="email">
+        </div>
+        <p class="dica">Se informar e-mail, você entra com ele (e pode recuperar a senha).</p>
+        <div class="campo"><span>🔒</span>
+          <input id="senha" type="password" placeholder="Senha (mínimo 8 caracteres)" minlength="8" autocomplete="new-password" required>
+          <button type="button" id="verSenha" class="olho" aria-label="Mostrar senha">👁</button>
+        </div>
+        <div class="campo"><span>🏫</span>
+          <select id="turma"><option value="">Carregando turmas…</option></select>
+        </div>
+        <label class="consentimento">
+          <input id="consentimento" type="checkbox" required>
+          <span>Meu responsável autorizou o meu cadastro nesta plataforma.</span>
+        </label>
+        <p id="mensagem" class="mensagem" role="alert" hidden></p>
+        <button type="submit" id="btnCadastrar" class="botao botao-principal">Criar conta</button>
+      </form>
+
+      <div class="rodape-cartao"><a class="link" href="login.html">Já tenho conta</a></div>
+    </section>
+  </main>
+  <footer class="rodape-onda">© 2026 — Todos os direitos reservados. Desenvolvido por André Luiz.</footer>
+  <script type="module" src="js/cadastro.js"></script>
+</body>
+</html>

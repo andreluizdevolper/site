@@ -1,0 +1,49 @@
+/* Estilos compartilhados: cores, fontes, botões, mensagens */
+:root {
+  --roxo: #6b21a8; --roxo-escuro: #581c87; --roxo-claro: #f1e8fc; --roxo-borda: #cdb4f0;
+  --rosa: #f43f85; --amarelo: #fbbf24; --verde: #84cc16; --azul: #38bdf8;
+  --fundo: #fff1a8; --texto: #3b0f66; --branco: #fff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; color: var(--texto);
+  /* fundo: símbolos de matemática + manchas de cor sobre o amarelo */
+  background-color: var(--fundo);
+  background-image:
+    url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNjAnIGhlaWdodD0nMjYwJyB2aWV3Qm94PScwIDAgMjYwIDI2MCc+CjxnIGZvbnQtZmFtaWx5PSdBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9J2JvbGQnIG9wYWNpdHk9Jy4yMCc+Cjx0ZXh0IHg9JzI0JyB5PSc1NicgZm9udC1zaXplPSczOCcgZmlsbD0nIzZiMjFhOCcgdHJhbnNmb3JtPSdyb3RhdGUoLTEyIDI0IDU2KSc+KzwvdGV4dD4KPHRleHQgeD0nMTUwJyB5PSc0OCcgZm9udC1zaXplPSczNicgZmlsbD0nI2Y0M2Y4NScgdHJhbnNmb3JtPSdyb3RhdGUoMTAgMTUwIDQ4KSc+w5c8L3RleHQ+Cjx0ZXh0IHg9JzIwNScgeT0nMTM1JyBmb250LXNpemU9JzM4JyBmaWxsPScjNjVhMzBkJz7DtzwvdGV4dD4KPHRleHQgeD0nNzAnIHk9JzE0MCcgZm9udC1zaXplPSc0MCcgZmlsbD0nIzBlYTVlOScgdHJhbnNmb3JtPSdyb3RhdGUoLTggNzAgMTQwKSc+4oiSPC90ZXh0Pgo8dGV4dCB4PScxOCcgeT0nMjI4JyBmb250LXNpemU9JzM4JyBmaWxsPScjZjk3MzE2Jz7iiJo8L3RleHQ+Cjx0ZXh0IHg9JzEyNScgeT0nMjIyJyBmb250LXNpemU9JzM2JyBmaWxsPScjNmIyMWE4JyB0cmFuc2Zvcm09J3JvdGF0ZSg4IDEyNSAyMjIpJz7PgDwvdGV4dD4KPHRleHQgeD0nMjA1JyB5PScyMzgnIGZvbnQtc2l6ZT0nMjYnIGZpbGw9JyNmNDNmODUnPnjCsjwvdGV4dD4KPGNpcmNsZSBjeD0nMTEwJyBjeT0nOTUnIHI9JzUnIGZpbGw9JyM2YjIxYTgnLz48Y2lyY2xlIGN4PScyMzInIGN5PSczNCcgcj0nNCcgZmlsbD0nIzBlYTVlOScvPjxjaXJjbGUgY3g9JzQyJyBjeT0nMTY4JyByPSc0JyBmaWxsPScjZjQzZjg1Jy8+CjwvZz48L3N2Zz4="),
+    radial-gradient(circle at 8% 12%, rgba(244,63,133,.16) 0 140px, transparent 141px),
+    radial-gradient(circle at 94% 30%, rgba(139,92,246,.16) 0 170px, transparent 171px),
+    radial-gradient(circle at 70% 92%, rgba(56,189,248,.18) 0 150px, transparent 151px),
+    radial-gradient(circle at 20% 85%, rgba(132,204,22,.16) 0 130px, transparent 131px);
+  background-attachment: fixed;
+  font-family: 'Baloo 2', 'Nunito', 'Segoe UI', system-ui, sans-serif; font-size: 18px;
+}
+.botao {
+  display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+  padding: 12px 20px; border-radius: 999px; border: 3px solid var(--roxo);
+  font: inherit; font-weight: 800; font-size: 1.15rem; cursor: pointer; text-decoration: none;
+  transition: transform .15s, box-shadow .15s;
+}
+.botao:hover:not(:disabled) { transform: translateY(-2px); }
+.botao:disabled { opacity: .6; cursor: wait; }
+.botao-principal { background: var(--roxo); color: var(--branco); box-shadow: 0 5px 0 var(--roxo-escuro); }
+.botao-contorno { background: var(--branco); color: var(--roxo); }
+.link {
+  background: none; border: 0; color: var(--roxo); font: inherit; font-weight: 700;
+  text-decoration: underline; cursor: pointer; padding: 4px;
+}
+.mensagem { margin: 10px 0; padding: 10px 14px; border-radius: 14px; font-weight: 700; font-size: .95rem; }
+.mensagem.erro { background: #ffe4ee; color: #b0124f; border: 2px solid #f9a8c8; }
+.mensagem.sucesso { background: #e8f9d0; color: #3d6b00; border: 2px solid #b6e36b; }
+
+/* Rodapé */
+body.com-rodape { display: flex; flex-direction: column; }
+body.com-rodape > main { flex: 1; width: 100%; }
+.rodape-site { margin-top: 28px; padding: 14px 16px; text-align: center; background: var(--roxo); color: var(--branco); font-weight: 700; font-size: .95rem; border-radius: 24px 24px 0 0; }
+/* Nas telas de login o rodapé fica por cima da onda rosa */
+.rodape-onda { position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; padding: 12px 16px; text-align: center; color: var(--branco); font-weight: 800; font-size: .95rem; text-shadow: 0 1px 3px rgba(0,0,0,.35); pointer-events: none; }
+
+/* Utilitários (substituem estilos inline, exigido pela política de segurança CSP) */
+.mt-10 { margin-top: 10px; } .mt-12 { margin-top: 12px; } .mt-20 { margin-top: 20px; }
+.mb-12 { margin-bottom: 12px; } .mb-20 { margin-bottom: 20px; } .ml-auto { margin-left: auto; }
+.carregando-pagina { text-align: center; margin-top: 30vh; font-weight: 800; color: var(--roxo); }

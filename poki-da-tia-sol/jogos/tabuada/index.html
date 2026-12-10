@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desafio da Tabuada</title>
+<style>
+  body { font-family: 'Baloo 2', system-ui, sans-serif; background: #e0f2fe; color: #3b0f66; display: grid; place-items: center; min-height: 100vh; margin: 0; }
+  .caixa { background: #fff; border: 4px solid #6b21a8; border-radius: 32px; padding: 28px; box-sizing: border-box; width: min(92vw, 484px); text-align: center; }
+  #conta { font-size: 3rem; font-weight: 800; margin: 10px 0; }
+  input { font: inherit; font-size: 2rem; width: 140px; text-align: center; border: 3px solid #cdb4f0; border-radius: 18px; padding: 6px; }
+  button { font: inherit; font-weight: 800; font-size: 1.2rem; background: #6b21a8; color: #fff; border: 0; border-radius: 999px; padding: 10px 28px; margin-top: 14px; cursor: pointer; }
+  #retorno { min-height: 1.6em; font-weight: 800; }
+  .ok { color: #3d6b00; } .erro { color: #b0124f; }
+</style>
+</head>
+<body>
+<main class="caixa">
+  <div>Pergunta <span id="numero">1</span> de 10 · Acertos: <span id="acertos">0</span></div>
+  <div id="conta"></div>
+  <form id="form"><input id="resposta" type="number" inputmode="numeric" autocomplete="off" required><br><button>Responder</button></form>
+  <p id="retorno"></p>
+</main>
+<script src="../poki-atividade.js"></script>
+<script>
+  const TOTAL = 10;
+  let numero = 0, acertos = 0, a = 0, b = 0;
+  const el = (id) => document.getElementById(id);
+  function novaPergunta() {
+    numero++;
+    a = 2 + Math.floor(Math.random() * 9); b = 2 + Math.floor(Math.random() * 9);
+    el('numero').textContent = numero; el('conta').textContent = `${a} × ${b} = ?`;
+    el('resposta').value = ''; el('resposta').focus();
+  }
+  el('form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const certo = Number(el('resposta').value) === a * b;
+    if (certo) acertos++;
+    el('acertos').textContent = acertos;
+    el('retorno').className = certo ? 'ok' : 'erro';
+    el('retorno').textContent = certo ? 'Muito bem! 🎉' : `Quase! ${a} × ${b} = ${a * b}`;
+    if (numero >= TOTAL) {
+      el('conta').textContent = `Você acertou ${acertos} de ${TOTAL}!`;
+      el('form').innerHTML = '<button type="button" onclick="location.reload()">Jogar de novo</button>';
+    } else { novaPergunta(); }
+  });
+  novaPergunta();
+</script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alunos — Poki da Tia Sol</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%80%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/login.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/responsivo.css">
+</head>
+<body class="com-rodape">
+  <header class="topo">
+    <h1>Painel da Professora</h1>
+    <nav class="menu-admin">
+      <a href="dashboard.html">Resumo</a>
+      <a class="ativo" href="alunos.html">Alunos</a>
+      <a href="historico.html">Histórico</a>
+      <a href="relatorios.html">Relatórios</a>
+      <a href="jogos.html">Jogos</a>
+      <a href="../jogos.html">Ver vitrine</a>
+    </nav>
+    <button id="btnSair" class="botao botao-contorno">Sair</button>
+  </header>
+  <main class="conteudo">
+    <p id="mensagemGeral" class="mensagem" role="alert" hidden></p>
+
+    <section class="painel">
+      <h2>Cadastrar aluno</h2>
+      <form id="formAluno" class="form-grade" novalidate>
+        <label>Nome do aluno<input id="novoNome" type="text" maxlength="80" required></label>
+        <label>Nome de usuário<input id="novoUsuario" type="text" maxlength="20" autocapitalize="none" placeholder="ex.: joao.silva" required></label>
+        <label>Senha inicial (mínimo 8)<input id="novaSenha" type="text" maxlength="72" autocomplete="off" required></label>
+        <label>Turma<select id="novaTurma"></select></label>
+        <label class="marcar largo"><input id="novoConsentimento" type="checkbox"> Tenho a autorização do responsável para cadastrar este aluno</label>
+        <p id="mensagemAluno" class="mensagem largo" role="alert" hidden></p>
+      </form>
+      <div class="form-botoes"><button type="submit" form="formAluno" id="btnCriar" class="botao botao-principal">Cadastrar aluno</button></div>
+    </section>
+
+    <section class="painel">
+      <h2>Cadastrar vários alunos de uma vez</h2>
+      <p>Um aluno por linha, no formato <b>Nome Completo;usuario;senha</b> (separado por ponto e vírgula). Todos entram na turma escolhida abaixo.</p>
+      <form id="formLote" class="form-grade" novalidate>
+        <label class="largo">Alunos<textarea id="lote" rows="5" placeholder="Maria Souza;maria.souza;senha1234&#10;Pedro Lima;pedro.lima;senha5678"></textarea></label>
+        <label>Turma<select id="turmaLote"></select></label>
+        <label class="marcar"><input id="consentimentoLote" type="checkbox"> Tenho a autorização dos responsáveis de todos estes alunos</label>
+      </form>
+      <ul id="resultadoLote" class="lista-simples"></ul>
+      <div class="form-botoes"><button type="submit" form="formLote" id="btnLote" class="botao botao-principal">Cadastrar todos</button></div>
+    </section>
+
+    <section class="painel">
+      <h2>Turmas</h2>
+      <form id="formTurma" class="form-grade" novalidate>
+        <label>Nova turma<input id="nomeTurma" type="text" maxlength="40" placeholder="ex.: 7º B"></label>
+      </form>
+      <div class="form-botoes"><button type="submit" form="formTurma" class="botao botao-principal">Adicionar turma</button></div>
+      <ul id="listaTurmas" class="lista-simples mt-12"></ul>
+    </section>
+
+    <section class="painel">
+      <h2>Alunos</h2>
+      <div class="form-grade mb-12">
+        <label>Pesquisar por nome ou usuário<input id="filtroNome" type="text" placeholder="digite para filtrar"></label>
+        <label>Turma<select id="filtroTurma"></select></label>
+      </div>
+      <div class="tabela-rolagem">
+        <table class="tabela">
+          <thead><tr><th>Aluno</th><th>Turma</th><th>Partidas</th><th>Tempo total</th><th>Última partida</th><th>Conta</th><th>Ações</th></tr></thead>
+          <tbody id="corpoAlunos"></tbody>
+        </table>
+      </div>
+      <p id="contagem"></p>
+    </section>
+  </main>
+  <footer class="rodape-site">© 2026 — Todos os direitos reservados. Desenvolvido por André Luiz.</footer>
+  <script type="module" src="../js/admin-alunos.js"></script>
+</body>
+</html>

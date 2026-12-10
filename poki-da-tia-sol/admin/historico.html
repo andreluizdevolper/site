@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Histórico — Poki da Tia Sol</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%80%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/login.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/responsivo.css">
+</head>
+<body class="com-rodape">
+  <header class="topo">
+    <h1>Painel da Professora</h1>
+    <nav class="menu-admin">
+      <a href="dashboard.html">Resumo</a>
+      <a href="alunos.html">Alunos</a>
+      <a class="ativo" href="historico.html">Histórico</a>
+      <a href="relatorios.html">Relatórios</a>
+      <a href="jogos.html">Jogos</a>
+      <a href="../jogos.html">Ver vitrine</a>
+    </nav>
+    <button id="btnSair" class="botao botao-contorno">Sair</button>
+  </header>
+  <main class="conteudo">
+    <section class="painel">
+      <h2>Histórico de atividades</h2>
+      <form id="formFiltros" class="form-grade" novalidate>
+        <label>Aluno<select id="fAluno"></select></label>
+        <label>Turma<select id="fTurma"></select></label>
+        <label>Jogo<select id="fJogo"></select></label>
+        <label>De<input id="fDe" type="date"></label>
+        <label>Até<input id="fAte" type="date"></label>
+      </form>
+      <div class="form-botoes">
+        <button type="submit" form="formFiltros" class="botao botao-principal">Filtrar</button>
+        <button type="button" id="btnLimpar" class="botao botao-contorno">Limpar filtros</button>
+        <button type="button" id="btnCsv" class="botao botao-contorno">Exportar CSV</button>
+      </div>
+    </section>
+    <section class="painel">
+      <p id="mensagem" class="mensagem erro" hidden></p>
+      <p id="resumo"></p>
+      <div class="tabela-rolagem">
+        <table class="tabela">
+          <thead><tr><th>Aluno</th><th>Turma</th><th>Jogo</th><th>Data</th><th>Início</th><th>Duração</th><th>Situação</th></tr></thead>
+          <tbody id="corpo"></tbody>
+        </table>
+      </div>
+      <div class="form-botoes">
+        <button type="button" id="btnAnterior" class="botao botao-contorno">← Anterior</button>
+        <button type="button" id="btnProxima" class="botao botao-contorno">Próxima →</button>
+      </div>
+    </section>
+  </main>
+  <footer class="rodape-site">© 2026 — Todos os direitos reservados. Desenvolvido por André Luiz.</footer>
+  <script type="module" src="../js/admin-historico.js"></script>
+</body>
+</html>

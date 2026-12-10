@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meu perfil — Poki da Tia Sol</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%80%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/login.css">
+  <link rel="stylesheet" href="css/jogos.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/responsivo.css">
+</head>
+<body class="com-rodape">
+  <header class="topo-site">
+    <a class="logo" href="jogos.html">☀️ Poki da <b>Tia Sol</b></a>
+    <nav>
+      <a href="jogos.html">🏠 Início</a>
+      <a class="ativo" href="perfil.html">👤 Meu perfil</a>
+    </nav>
+    <div class="usuario ml-auto"><button id="btnSair" class="botao botao-contorno">Sair</button></div>
+  </header>
+  <main class="vitrine">
+    <h2 id="saudacao" class="secao-titulo">Meu perfil</h2>
+    <p id="infoConta"></p>
+    <p id="erro" class="mensagem erro" hidden></p>
+
+    <div class="perfil-grade">
+      <div class="numero"><strong id="nPartidas">–</strong>Partidas jogadas</div>
+      <div class="numero"><strong id="nTempo">–</strong>Tempo total jogado</div>
+      <div class="numero"><strong id="nJogos">–</strong>Jogos diferentes</div>
+    </div>
+
+    <section class="painel">
+      <h2>Meus jogos favoritos</h2>
+      <ul id="listaJogos" class="lista-simples"></ul>
+    </section>
+
+    <section class="painel">
+      <h2>Últimas partidas</h2>
+      <div class="tabela-rolagem">
+        <table class="tabela">
+          <thead><tr><th>Jogo</th><th>Data</th><th>Início</th><th>Duração</th></tr></thead>
+          <tbody id="corpoHistorico"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="painel">
+      <h2>Mudar meu nome</h2>
+      <form id="formNome" class="form-grade" novalidate>
+        <label>Nome<input id="nome" type="text" maxlength="80" required></label>
+        <p id="mensagem" class="mensagem largo" role="alert" hidden></p>
+      </form>
+      <div class="form-botoes"><button type="submit" form="formNome" class="botao botao-principal">Salvar nome</button></div>
+    </section>
+  </main>
+  <footer class="rodape-site">© 2026 — Todos os direitos reservados. Desenvolvido por André Luiz.</footer>
+  <script type="module" src="js/perfil.js"></script>
+</body>
+</html>

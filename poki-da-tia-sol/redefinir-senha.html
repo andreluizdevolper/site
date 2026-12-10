@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nova senha — Poki da Tia Sol</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%80%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/login.css">
+  <link rel="stylesheet" href="css/responsivo.css">
+</head>
+<body>
+  <main class="tela-login">
+    <section class="cartao">
+      <h1 class="aba-titulo">Nova senha</h1>
+      <p id="espera" class="dica">Validando o link…</p>
+      <form id="formNovaSenha" hidden novalidate>
+        <div class="campo"><span>🔒</span>
+          <input id="novaSenha" type="password" placeholder="Nova senha (mínimo 8 caracteres)" autocomplete="new-password" required>
+          <button type="button" id="verSenha" class="olho" aria-label="Mostrar senha">👁</button>
+        </div>
+        <p id="mensagem" class="mensagem" role="alert" hidden></p>
+        <button type="submit" id="btnSalvar" class="botao botao-principal">Salvar senha</button>
+      </form>
+      <div class="rodape-cartao"><a class="link" href="login.html">Voltar ao login</a></div>
+    </section>
+  </main>
+  <footer class="rodape-onda">© 2026 — Todos os direitos reservados. Desenvolvido por André Luiz.</footer>
+  <script type="module" src="js/redefinir-senha.js"></script>
+</body>
+</html>

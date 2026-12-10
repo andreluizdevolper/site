@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar — Poki da Tia Sol</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%80%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/login.css">
+  <link rel="stylesheet" href="css/responsivo.css">
+</head>
+<body>
+  <main class="tela-login">
+    <span class="deco deco-mais">+</span><span class="deco deco-vezes">×</span>
+    <span class="deco deco-div">÷</span><span class="deco deco-menos">−</span><span class="deco deco-raiz">√</span>
+
+    <section class="cartao">
+      <h1 class="aba-titulo">Entrar</h1>
+
+      <form id="formLogin" novalidate>
+        <div class="campo"><span>👤</span>
+          <input id="identificador" type="text" placeholder="Usuário ou e-mail" autocomplete="username" required>
+        </div>
+        <div class="campo"><span>🔒</span>
+          <input id="senha" type="password" placeholder="Senha" autocomplete="current-password" required>
+          <button type="button" id="verSenha" class="olho" aria-label="Mostrar senha">👁</button>
+        </div>
+        <p id="mensagem" class="mensagem" role="alert" hidden></p>
+        <button type="submit" id="btnEntrar" class="botao botao-principal">Entrar</button>
+      </form>
+
+      <div id="blocoCadastro">
+        <div class="ou">ou</div>
+        <a href="cadastro.html" class="botao botao-contorno">Criar uma conta</a>
+      </div>
+
+      <div class="rodape-cartao">
+        <button type="button" id="btnEsqueci" class="link">Esqueci minha senha</button>
+        <br><a class="link" href="privacidade.html">Política de privacidade</a>
+      </div>
+
+      <form id="formRecuperar" class="painel-recuperar" hidden novalidate>
+        <div class="campo"><span>✉️</span>
+          <input id="emailRecuperar" type="email" placeholder="Seu e-mail cadastrado" autocomplete="email" required>
+        </div>
+        <p class="dica">Só funciona se você cadastrou um e-mail. Se não cadastrou, peça à professora para criar uma senha nova.</p>
+        <p id="mensagemRecuperar" class="mensagem" role="alert" hidden></p>
+        <button type="submit" id="btnRecuperar" class="botao botao-contorno">Enviar link</button>
+      </form>
+    </section>
+  </main>
+  <footer class="rodape-onda">© 2026 — Todos os direitos reservados. Desenvolvido por André Luiz.</footer>
+  <script type="module" src="js/login.js"></script>
+</body>
+</html>

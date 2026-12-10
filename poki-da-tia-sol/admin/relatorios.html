@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relatórios — Poki da Tia Sol</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%80%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/login.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/responsivo.css">
+</head>
+<body class="com-rodape">
+  <header class="topo">
+    <h1>Painel da Professora</h1>
+    <nav class="menu-admin">
+      <a href="dashboard.html">Resumo</a>
+      <a href="alunos.html">Alunos</a>
+      <a href="historico.html">Histórico</a>
+      <a class="ativo" href="relatorios.html">Relatórios</a>
+      <a href="jogos.html">Jogos</a>
+      <a href="../jogos.html">Ver vitrine</a>
+    </nav>
+    <button id="btnSair" class="botao botao-contorno">Sair</button>
+  </header>
+  <main class="conteudo">
+    <section class="painel">
+      <h2>Relatórios de utilização</h2>
+      <form id="formFiltros" class="form-grade" novalidate>
+        <label>Período
+          <select id="fPeriodo">
+            <option value="7">Últimos 7 dias</option>
+            <option value="30" selected>Últimos 30 dias</option>
+            <option value="90">Últimos 90 dias</option>
+            <option value="mes">Este mês</option>
+            <option value="todo">Todo o período</option>
+            <option value="custom">Escolher datas…</option>
+          </select>
+        </label>
+        <label id="blocoDe" hidden>De<input id="fDe" type="date"></label>
+        <label id="blocoAte" hidden>Até<input id="fAte" type="date"></label>
+        <label>Turma<select id="fTurma"></select></label>
+        <label>Jogo<select id="fJogo"></select></label>
+        <label>Aluno<select id="fAluno"></select></label>
+      </form>
+      <div class="form-botoes">
+        <button type="submit" form="formFiltros" class="botao botao-principal">Gerar relatório</button>
+        <button type="button" id="btnLimpar" class="botao botao-contorno">Limpar filtros</button>
+      </div>
+      <p id="mensagem" class="mensagem erro" hidden></p>
+    </section>
+
+    <div class="grade-numeros mb-20">
+      <div class="numero"><strong id="cPartidas">–</strong>Partidas</div>
+      <div class="numero"><strong id="cTempo">–</strong>Tempo total</div>
+      <div class="numero"><strong id="cAlunos">–</strong>Alunos que jogaram</div>
+      <div class="numero"><strong id="cJogos">–</strong>Jogos usados</div>
+      <div class="numero"><strong id="cMedia">–</strong>Média por partida</div>
+    </div>
+    <p id="avisoGrafico" class="mensagem erro" hidden></p>
+
+    <section class="painel">
+      <div class="cabecalho-painel"><h2>Utilização por dia</h2><button type="button" class="mini" id="csvDia">Baixar CSV</button></div>
+      <div class="grafico"><canvas id="grafDia"></canvas></div>
+    </section>
+
+    <div class="grade-graficos">
+      <section class="painel">
+        <h2>Alunos que mais jogaram (clique para ver o histórico)</h2>
+        <div class="grafico"><canvas id="grafAlunos"></canvas></div>
+      </section>
+      <section class="painel">
+        <h2>Jogos mais acessados (clique para ver o histórico)</h2>
+        <div class="grafico"><canvas id="grafJogos"></canvas></div>
+      </section>
+      <section class="painel">
+        <h2>Tempo por turma</h2>
+        <div class="grafico"><canvas id="grafTurmas"></canvas></div>
+      </section>
+    </div>
+
+    <section class="painel mt-20">
+      <div class="cabecalho-painel"><h2>Tempo e partidas por aluno</h2><button type="button" class="mini" id="csvAluno">Baixar CSV</button></div>
+      <div class="tabela-rolagem"><table class="tabela">
+        <thead><tr><th>Aluno</th><th>Turma</th><th>Partidas</th><th>Tempo total</th><th>Média por partida</th></tr></thead>
+        <tbody id="tabAluno"></tbody></table></div>
+    </section>
+
+    <section class="painel">
+      <div class="cabecalho-painel"><h2>Jogos</h2><button type="button" class="mini" id="csvJogo">Baixar CSV</button></div>
+      <div class="tabela-rolagem"><table class="tabela">
+        <thead><tr><th>Jogo</th><th>Categoria</th><th>Partidas</th><th>Alunos diferentes</th><th>Tempo total</th></tr></thead>
+        <tbody id="tabJogo"></tbody></table></div>
+    </section>
+
+    <section class="painel">
+      <h2>Alunos que não jogaram neste período</h2>
+      <p id="semAtividade"></p>
+    </section>
+  </main>
+  <footer class="rodape-site">© 2026 — Todos os direitos reservados. Desenvolvido por André Luiz.</footer>
+  <!-- Chart.js (versão fixa). Na Etapa 8 podemos hospedar o arquivo no próprio site. -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script type="module" src="../js/admin-relatorios.js"></script>
+</body>
+</html>

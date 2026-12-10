@@ -1,0 +1,112 @@
+/* =====================================================================
+   RESPONSIVO — celular e tablet
+   Tudo aqui está dentro de "@media (max-width: ...)": o computador/notebook
+   (telas acima de 900 px) continua exatamente como era.
+   Este arquivo precisa ser o ÚLTIMO css carregado em cada página.
+   ===================================================================== */
+
+/* ---------- Tablet e celular (até 900 px) ---------- */
+@media (max-width: 900px) {
+  html { -webkit-text-size-adjust: 100%; }
+  .tela-jogo { height: 100dvh; }                 /* altura real no celular (barra do navegador) */
+  .grade-graficos { grid-template-columns: minmax(0, 1fr); } /* gráficos um embaixo do outro */
+
+  /* Cabeçalho do painel e das páginas internas: quebra em duas linhas */
+  .topo { flex-wrap: wrap; gap: 8px 10px; padding: 10px 12px; }
+  .topo h1 { flex: 1 1 auto; font-size: 1.3rem; }
+  .menu-admin { order: 3; width: 100%; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+  .menu-admin a { flex: 0 0 auto; white-space: nowrap; }
+}
+
+/* ---------- Celular (até 720 px) ---------- */
+@media (max-width: 720px) {
+  body { font-size: 16px; background-attachment: scroll; }
+  .botao, .chip, .mini, .busca button { touch-action: manipulation; }
+  .botao { font-size: 1.05rem; padding: 12px 16px; }
+  .conteudo { padding: 16px 12px; }
+
+  /* Telas de login, cadastro e nova senha */
+  .tela-login { padding: 56px 12px 120px; }
+  .tela-login::before { height: 60px; }
+  .tela-login::after { bottom: 36px; height: 50px; }
+  .cartao { padding: 40px 16px 20px; border-radius: 32px; }
+  .aba-titulo { font-size: 1.6rem; padding: 4px 32px; top: -22px; white-space: nowrap; }
+  .campo { padding: 2px 14px; }
+  .rodape-onda { font-size: .78rem; padding: 8px 12px; }
+
+  /* Cabeçalho do aluno (vitrine e perfil) */
+  .topo-site { position: static; gap: 8px 10px; padding: 10px 12px; border-radius: 0 0 22px 22px; }
+  .logo { order: 1; font-size: 1.3rem; }
+  .usuario { order: 2; margin-left: auto; gap: 8px; }
+  .usuario #nomeUsuario { max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .9rem; }
+  .usuario .botao { padding: 6px 16px; font-size: .95rem; }
+  .topo-site nav { order: 3; width: 100%; overflow-x: auto; padding-bottom: 2px; }
+  .topo-site nav a { flex: 0 0 auto; white-space: nowrap; padding: 8px 14px; }
+  .busca { order: 4; flex: 1 1 100%; max-width: none; margin-left: 0; }
+
+  /* Vitrine */
+  .vitrine { padding: 12px 12px 36px; }
+  .banner { padding: 18px 16px; border-radius: 22px; }
+  .banner::after { font-size: 2.6rem; right: 10px; top: 4px; letter-spacing: .08em; }
+  .banner h2 { font-size: clamp(1.8rem, 9vw, 2.6rem); }
+  .banner p { font-size: .9rem; padding: 5px 14px; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; }
+  .chip { flex: 0 0 auto; white-space: nowrap; padding: 6px 14px; }
+  .secao-titulo { font-size: 1.25rem; margin: 16px 0 8px; }
+  .grade-jogos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .card-jogo { border-radius: 20px; }
+  .capa { height: 100px; font-size: 2.6rem; }
+  .selo { font-size: .65rem; padding: 2px 8px; }
+  .card-corpo { padding: 10px 10px 12px; }
+  .card-corpo h3 { font-size: 1.05rem; }
+  .card-corpo p { font-size: .82rem; }
+  .card-corpo .botao { padding: 8px 10px; font-size: .95rem; }
+
+  /* Cabeçalho do painel (ajustes extras de celular) */
+  .topo h1 { font-size: 1.15rem; }
+  .topo .botao { padding: 6px 16px; font-size: .95rem; }
+  .menu-admin a { padding: 6px 14px; }
+
+  /* Cartões de números */
+  .grade-numeros, .perfil-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .numero { padding: 12px 8px; border-radius: 18px; font-size: .9rem; }
+  .numero strong { font-size: 1.5rem; }
+  .grade-numeros .numero:last-child:nth-child(odd),
+  .perfil-grade .numero:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+  /* Painéis, formulários, tabelas */
+  .painel { padding: 14px; border-radius: 20px; margin-bottom: 14px; }
+  .painel h2 { font-size: 1.15rem; }
+  .form-grade { grid-template-columns: 1fr; gap: 10px; }
+  .form-grade input, .form-grade select, .form-grade textarea { font-size: 16px; }   /* evita o zoom automático do iPhone */
+  .form-botoes { flex-direction: column; }
+  .form-botoes .botao { width: 100%; }
+  .tabela { min-width: 620px; font-size: .88rem; }                                 /* rola para o lado em vez de esmagar */
+  .tabela th, .tabela td { padding: 7px 8px; white-space: nowrap; }
+  .mini { padding: 7px 14px; font-size: .9rem; }
+  .acoes { gap: 8px; }
+  .grafico { height: 240px; min-width: 0; }
+  .grade-graficos .painel { min-width: 0; }
+  .grafico canvas { max-width: 100%; }
+  .grade-graficos { gap: 12px; }
+
+  /* Tela do jogo */
+  .tela-jogo .topo h1 { font-size: 1rem; }
+  .status-jogo { order: 3; width: 100%; }
+  .chip-status { font-size: .85rem; padding: 2px 12px; }
+  .caixa-dialogo { padding: 18px; border-radius: 22px; }
+
+  .rodape-site { font-size: .8rem; padding: 12px; margin-top: 20px; }
+}
+
+/* ---------- Celular pequeno (até 340 px) ---------- */
+@media (max-width: 340px) {
+  .grade-jogos { grid-template-columns: 1fr; }
+  .logo { font-size: 1.15rem; }
+}
+
+/* ---------- Celular deitado (pouca altura): economiza espaço na tela do jogo ---------- */
+@media (max-height: 500px) and (max-width: 900px) {
+  .tela-jogo .topo { padding: 4px 12px; }
+  .tela-jogo .topo h1 { font-size: .95rem; }
+}
