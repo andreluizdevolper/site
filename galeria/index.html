@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>André &amp; Maria Gabriela | Nossos Momentos</title>
+  <meta name="description" content="O álbum de fotos do André e da Maria Gabriela.">
+  <link rel="stylesheet" href="style.css">
+  <script src="java.js" defer></script>
+</head>
+<body>
+
+  <!-- ================= CABEÇALHO ================= -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#inicio" class="logo" aria-label="André e Maria Gabriela - início">
+        
+        <span class="logo__text">André &amp; Maria Gabriela</span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Menu principal">
+        <a href="#inicio">Início</a>
+        <a href="#destaques">Destaques</a>
+        <a href="#categorias">Categorias</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#recentes">Recentes</a>
+        <a href="#favoritas">Favoritas <span class="nav__badge" id="favCount">0</span></a>
+        <a href="#enviar" class="nav__cta">Adicionar foto</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">&#9776;</button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ================= BANNER PRINCIPAL ================= -->
+    <section class="hero" id="inicio">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <h1>Explore momentos, registre histórias</h1>
+          <p class="hero__text">Aqui a gente guarda os nossos dias: os passeios, as viagens, os momentos bobos e aqueles que a gente nunca quer esquecer. Escolha uma foto e vamos relembrar juntos.</p>
+
+          <form class="search" id="heroSearchForm" role="search">
+            <input type="search" id="heroSearch" placeholder="Procure uma lembrança..." aria-label="Pesquisar fotografias">
+            <button type="submit" class="btn btn--primary">Procurar</button>
+          </form>
+
+          <div class="hero__actions">
+            <a href="#galeria" class="btn btn--primary">Ver nossas fotos</a>
+            <a href="#enviar" class="btn btn--ghost">Adicionar foto</a>
+          </div>
+
+          <dl class="hero__stats">
+            <div><dt>Fotos no álbum</dt><dd id="statTotal">0</dd></div>
+            <div><dt>Favoritas</dt><dd id="statFavs">0</dd></div>
+            <div><dt>Dias juntos</dt><dd id="statDays">0</dd></div>
+          </dl>
+        </div>
+
+        <figure class="print">
+          <img id="heroPhoto" alt="Foto de André e Maria Gabriela">
+          <figcaption>André &amp; Maria Gabriela</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================= CARROSSEL ================= -->
+    <section class="section section--dark" id="carrossel">
+      <div class="container">
+        <div class="section-head">
+          <h2>Alguns dos nossos dias</h2>
+          <p>Passe o mouse para parar a foto, ou deslize o dedo no celular para ver a próxima.</p>
+        </div>
+
+        <div class="carousel" id="carousel" aria-roledescription="carrossel">
+          <div class="carousel__track" id="carouselTrack"></div>
+          <button class="carousel__btn carousel__btn--prev" id="carouselPrev" aria-label="Foto anterior">&#10094;</button>
+          <button class="carousel__btn carousel__btn--next" id="carouselNext" aria-label="Próxima foto">&#10095;</button>
+          <div class="carousel__dots" id="carouselDots"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GALERIA EM DESTAQUE ================= -->
+    <section class="section" id="destaques">
+      <div class="container">
+        <div class="section-head">
+          <h2>Nossos destaques</h2>
+          <p>Fotos que a gente nunca enjoa de olhar.</p>
+        </div>
+        <div class="featured" id="featuredGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= GALERIA DE CATEGORIAS ================= -->
+    <section class="section section--alt" id="categorias">
+      <div class="container">
+        <div class="section-head">
+          <h2>Nossas categorias</h2>
+          <p>Toque em uma delas para ver só aquelas fotos. Toque de novo para voltar a ver todas.</p>
+        </div>
+        <div class="categories" id="categoryGrid">
+          <button class="category-card" type="button" data-cat="Lazer" data-foto="1">
+            <img alt="Lazer" loading="lazy">
+            <div class="category-card__body"><h3>Lazer</h3><span>0 fotos</span></div>
+          </button>
+          <button class="category-card" type="button" data-cat="Viagens" data-foto="30">
+            <img alt="Viagens" loading="lazy">
+            <div class="category-card__body"><h3>Viagens</h3><span>0 fotos</span></div>
+          </button>
+          <button class="category-card" type="button" data-cat="MEPT" data-foto="60">
+            <img alt="MEPT" loading="lazy">
+            <div class="category-card__body"><h3>MEPT</h3><span>0 fotos</span></div>
+          </button>
+          <button class="category-card" type="button" data-cat="Momentos nossos" data-foto="90">
+            <img alt="Momentos nossos" loading="lazy">
+            <div class="category-card__body"><h3>Momentos nossos</h3><span>0 fotos</span></div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GALERIA EM GRADE (com pesquisa) ================= -->
+    <section class="section" id="galeria">
+      <div class="container">
+        <div class="section-head">
+          <h2>Todas as nossas fotos</h2>
+          <p>Toque em uma foto para abrir, favoritar ou escolher a categoria (Lazer, Viagens, MEPT ou Momentos nossos).</p>
+        </div>
+
+        <div class="toolbar">
+          <input type="search" class="toolbar__search" id="gallerySearch" placeholder="Procurar por nome ou categoria..." aria-label="Pesquisar por nome">
+          <label class="toolbar__filter">Mostrar:
+            <select id="filterCategory" class="select">
+              <option value="Todas">Todas as fotos</option>
+              <option value="Lazer">Lazer</option>
+              <option value="Viagens">Viagens</option>
+              <option value="MEPT">MEPT</option>
+              <option value="Momentos nossos">Momentos nossos</option>
+              <option value="__sem">Ainda sem categoria</option>
+            </select>
+          </label>
+        </div>
+
+        <p class="counter" aria-live="polite">
+          <span id="galleryCounter"></span>
+          <button class="link-btn" id="clearCategory" type="button" hidden>Ver todas as categorias</button>
+        </p>
+
+        <div class="gallery gallery--grid" id="galleryGrid"></div>
+
+        <div class="empty" id="galleryEmpty" hidden>
+          <p>Não achei nenhuma foto assim.</p>
+          <button class="btn btn--ghost" id="clearFilters">Limpar a busca</button>
+        </div>
+
+        <div class="more"><button class="btn btn--ghost" id="loadMoreGrid">Mostrar mais fotos</button></div>
+      </div>
+    </section>
+
+    <!-- ================= GALERIA MASONRY (mural) ================= -->
+    <section class="section section--dark" id="masonry">
+      <div class="container">
+        <div class="section-head">
+          <h2>Mural de lembranças</h2>
+          <p>Tudo misturado, do jeitinho que a memória é.</p>
+        </div>
+        <div class="gallery gallery--masonry" id="masonryGallery"></div>
+        <div class="more"><button class="btn btn--ghost" id="loadMoreMasonry">Mostrar mais lembranças</button></div>
+      </div>
+    </section>
+
+    <!-- ================= GALERIA HORIZONTAL ================= -->
+    <section class="section" id="horizontal">
+      <div class="container">
+        <div class="section-head section-head--row">
+          <div>
+            <h2>Um passeio pelas lembranças</h2>
+            <p>Deslize para o lado e vá relembrando.</p>
+          </div>
+          <div class="arrows">
+            <button class="icon-btn icon-btn--lg" id="scrollPrev" aria-label="Rolar para a esquerda">&#10094;</button>
+            <button class="icon-btn icon-btn--lg" id="scrollNext" aria-label="Rolar para a direita">&#10095;</button>
+          </div>
+        </div>
+        <div class="gallery gallery--scroll" id="horizontalGallery"></div>
+      </div>
+    </section>
+
+    <!-- ================= FOTOS RECENTES ================= -->
+    <section class="section section--alt" id="recentes">
+      <div class="container">
+        <div class="section-head">
+          <h2>Chegou agora</h2>
+          <p>As últimas fotos que entraram no nosso álbum.</p>
+        </div>
+        <div class="gallery gallery--grid gallery--compact" id="recentGallery"></div>
+      </div>
+    </section>
+
+    <!-- ================= FAVORITAS ================= -->
+    <section class="section" id="favoritas">
+      <div class="container">
+        <div class="section-head">
+          <h2>As que mais amamos</h2>
+          <p id="favoritesCounter">Ainda não tem nenhuma. Toque no coração de uma foto.</p>
+        </div>
+        <div class="gallery gallery--grid gallery--compact" id="favoritesGallery"></div>
+        <div class="empty" id="favoritesEmpty">
+          <p>Quando você tocar no coração de uma foto, ela vem parar aqui.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ENVIO DE FOTOS ================= -->
+    <section class="section section--alt" id="enviar">
+      <div class="container upload">
+        <div class="upload__text">
+          <h2>Tem foto nova? Guarda aqui</h2>
+          <p>Escolha que tipo de foto é, selecione as imagens e pronto: elas entram no nosso álbum. Se mudar de ideia, dá para remover depois.</p>
+          <label class="upload__label" for="uploadCategory">Essas fotos são de quê?</label>
+          <select id="uploadCategory" class="select">
+            <option value="Lazer">Lazer</option>
+            <option value="Viagens">Viagens</option>
+            <option value="MEPT">MEPT</option>
+            <option value="Momentos nossos">Momentos nossos</option>
+            <option value="">Escolho depois</option>
+          </select>
+        </div>
+
+        <label class="dropzone" id="dropzone" for="fileInput">
+          <span class="dropzone__icon">+</span>
+          <strong>Clique para escolher as fotos, ou arraste até aqui</strong>
+          <small>JPG, PNG ou WebP. Pode escolher várias de uma vez.</small>
+          <input type="file" id="fileInput" accept="image/*" multiple hidden>
+        </label>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= RODAPÉ ================= -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <a href="#inicio" class="logo"><span class="logo__text">André &amp; Maria Gabriela</span></a>
+        <p class="footer__about">Feito com carinho pelo André para a Maria Gabriela. Um cantinho para guardar o que a gente viveu e o que ainda vai viver.</p>
+      </div>
+      <div>
+        <h3>Para navegar</h3>
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#categorias">Categorias</a></li>
+          <li><a href="#galeria">Galeria</a></li>
+          <li><a href="#favoritas">Favoritas</a></li>
+          <li><a href="#enviar">Adicionar foto</a></li>
+        </ul>
+      </div>
+      
+    </div>
+    <p class="footer__copy">&copy; <span id="year"></span> André &amp; Maria Gabriela. Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- ================= LIGHTBOX ================= -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+    <button class="lightbox__close icon-btn icon-btn--lg" id="lbClose" aria-label="Fechar">&#10005;</button>
+    <button class="lightbox__nav lightbox__nav--prev icon-btn icon-btn--lg" id="lbPrev" aria-label="Foto anterior">&#10094;</button>
+    <figure class="lightbox__stage" id="lbStage">
+      <img id="lbImage" alt="">
+      <figcaption class="lightbox__bar">
+        <div>
+          <strong id="lbCaption"></strong>
+          <span id="lbCount"></span>
+        </div>
+        <div class="lightbox__actions">
+          <button class="icon-btn icon-btn--lg fav-btn" id="lbFav" aria-label="Favoritar">&#9825;</button>
+          <button class="icon-btn icon-btn--lg" id="lbShare" aria-label="Compartilhar" title="Compartilhar">&#8599;</button>
+          <button class="icon-btn icon-btn--lg" id="lbDelete" aria-label="Remover foto" title="Remover foto" hidden>&#128465;</button>
+        </div>
+      </figcaption>
+      <div class="lightbox__tag">
+        <label for="lbCategory">Essa foto é de:</label>
+        <select id="lbCategory" class="select">
+          <option value="">Ainda sem categoria</option>
+          <option value="Lazer">Lazer</option>
+          <option value="Viagens">Viagens</option>
+          <option value="MEPT">MEPT</option>
+          <option value="Momentos nossos">Momentos nossos</option>
+        </select>
+        <small>No computador, as teclas 1 a 4 escolhem a categoria mais rápido.</small>
+      </div>
+    </figure>
+    <button class="lightbox__nav lightbox__nav--next icon-btn icon-btn--lg" id="lbNext" aria-label="Próxima foto">&#10095;</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>
