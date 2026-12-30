@@ -1,0 +1,21 @@
+const form = document.getElementById('form'), say = m => document.getElementById('msg').textContent = m;
+const demo = SUPABASE_URL.includes('SEU-PROJETO');
+if (demo) say('Para criar contas de verdade, conecte o Supabase no config.js.');
+const digits = s => s.replace(/\D/g, '');
+form.cpf.oninput = () => form.cpf.value = digits(form.cpf.value).slice(0, 11).replace(/(\d{3})(?=\d)/, '$1.').replace(/(\d{3})(?=\d)(?!\.)/, '$1.').replace(/(\.\d{3})(\d{3})(?=\d)/, '$1.$2').replace(/(\.\d{3}\.\d{3})(\d)/, '$1-$2');
+form.phone.oninput = () => form.phone.value = digits(form.phone.value).slice(0, 11).replace(/^(\d{2})(\d)/, '($1) $2').replace(/(\d{4,5})(\d{4})$/, '$1-$2');
+const cpfOk = c => c.length === 11 && !/^(\d)\1+$/.test(c) && [9, 10].every(n => [...c.slice(0, n)].reduce((s, d, i) => s + d * (n + 1 - i), 0) * 10 % 11 % 10 == c[n]);
+form.onsubmit = async e => {
+  e.preventDefault();
+  if (demo) return say('Cadastro indisponível: conecte o Supabase no config.js.');
+  const d = Object.fromEntries(new FormData(form)), cpf = digits(d.cpf), phone = digits(d.phone);
+  const err = !cpfOk(cpf) ? 'CPF inválido.' : phone.length < 10 ? 'Telefone inválido.' : !(d.password.length >= 8 && /[a-z]/.test(d.password) && /[A-Z]/.test(d.password) && /\d/.test(d.password)) ? 'Senha: 8 caracteres, maiúscula, minúscula e número.' : d.password !== d.confirm ? 'As senhas não conferem.' : '';
+  if (err) return say(err);
+  say('Enviando…');
+  const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  const {data, error} = await db.auth.signUp({email: d.email, password: d.password, options: {emailRedirectTo: new URL('index.html', location.href).href, data: {name: d.name.trim(), cpf, phone, birth: d.birth}}});
+  if (error) return say('Cadastro recusado. Confira os dados; o CPF pode já estar em uso.');
+  if (data.user.identities?.length === 0) return say('Este e-mail já está cadastrado.');
+  if (data.session) return location.href = 'index.html';
+  form.reset(); say('Conta criada! Confirme pelo link enviado ao seu e-mail.');
+};

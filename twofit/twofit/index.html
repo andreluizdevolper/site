@@ -1,0 +1,25 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TwoFit Suplementos</title><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="mobile.css"></head><body>
+<div class="top">Cupom BEMVINDO10: 10% de desconto no seu pedido</div><header><a class="logo" href="#">TwoFit</a><nav><a href="#vendidos">Mais vendidos</a><a href="#ofertas">Ofertas</a><a href="#loja">Produtos</a></nav>
+<input id="search" type="search" placeholder="Buscar produtos" aria-label="Buscar produtos"><button id="userBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span id="uname">Entrar</span></button><button id="cartBtn" aria-label="Carrinho"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h3l3 12h10l3-8H6M9 20h.01M17 20h.01"/></svg><span class="count">0</span></button></header>
+<main><section class="hero" id="inicio"><canvas id="dust" aria-hidden="true"></canvas><span class="mark" aria-hidden="true">TWOFIT</span><div><p id="hello" hidden></p><h1 id="slogan">Seu treino pede constância. A gente cuida do suporte.</h1><p id="sub">Suplementos para rotina, desempenho e recuperação.</p><a class="btn" href="#loja">Conheça nossos produtos</a></div><div class="stage" id="stage"></div></section>
+<div class="marquee" aria-hidden="true"><div id="marquee"></div></div>
+<p id="demo" hidden>Modo de demonstração: produtos de exemplo. Para vender e criar contas, conecte o Supabase no config.js.</p>
+<section id="categorias"><h2>Compre por categoria</h2><div class="cats" id="cats"></div></section>
+<section class="goals"><h2>Qual é o seu objetivo?</h2><button data-goal="1,4,7">Ganhar massa</button><button data-goal="2,3">Força e energia</button><button data-goal="5,6">Bem-estar e recuperação</button><button data-goal="">Ver tudo</button></section>
+<section id="vendidos"><h2>Mais vendidos</h2><div class="grid" id="best"></div></section>
+<section id="ofertas"><h2>Ofertas</h2><div class="grid" id="offers"></div></section>
+<section class="finder"><h2>Monte sua rotina</h2><p>Responda duas perguntas e veja sugestões do catálogo.</p><div id="finder" aria-live="polite"></div></section>
+<section id="loja"><h2>Categorias e produtos</h2><div class="filters">
+<select id="cat" aria-label="Categoria"></select><select id="brand" aria-label="Marca"></select>
+<select id="max" aria-label="Preço"><option value="">Qualquer preço</option><option value="50">Até R$ 50</option><option value="100">Até R$ 100</option><option value="150">Até R$ 150</option></select>
+<select id="sort" aria-label="Ordenar"><option value="sold">Mais populares</option><option value="price">Menor preço</option></select></div>
+<label><input type="checkbox" id="onlyFav"> Só favoritos</label><p id="status">Carregando produtos…</p><div class="grid" id="all"></div></section>
+<section class="why"><div><h3>Preço claro</h3><p>Valor original e promocional sempre visíveis.</p></div><div><h3>Estoque real</h3><p>A disponibilidade é conferida no pedido.</p></div><div><h3>Conta protegida</h3><p>Acesso protegido por senha.</p></div></section></main>
+<footer><strong class="logo">TwoFit</strong><p>Suplementos para quem treina de verdade.</p>
+<p>CNPJ 12.345.678/0001-00 (fictício)<br>Rua Exemplo, 100, Centro, Divinópolis-MG (endereço ilustrativo)</p>
+<details><summary>Trocas e privacidade</summary><p>Inclua aqui suas políticas, revisadas conforme o CDC e a LGPD.</p></details>
+<p class="copy">© 2026 — Todos os direitos reservados. Desenvolvido por André Luiz.</p></footer>
+<div class="tabs"><a href="#inicio"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Início</a><a href="#categorias"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Categorias</a><a href="#ofertas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8l10 10-8 8L3 11zM8 8h.01"/></svg>Ofertas</a><a href="#loja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v4H7zM5 7h14v14H5z"/></svg>Produtos</a><button id="tabCart"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h3l3 12h10l3-8H6M9 20h.01M17 20h.01"/></svg>Carrinho<span class="count">0</span></button></div>
+<dialog id="modal"><button class="close" aria-label="Fechar">✕</button><div id="body"></div></dialog><div id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script src="app.js"></script><script src="fx.js"></script><div id="bar"></div><button id="up" aria-label="Voltar ao topo">↑</button></body></html>
