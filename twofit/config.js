@@ -1,2 +1,3 @@
-const SUPABASE_URL = 'https://cbxgefalqlxzdoiepmys.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_h_G3K1oLLeMTwEPcKX-yqg_FqNOGHPy';  
+// Supabase > Project Settings > API. Use somente a chave pública "anon".
+const SUPABASE_URL = 'https://SEU-PROJETO.supabase.co';
+const SUPABASE_KEY = 'SUA_CHAVE_ANON';

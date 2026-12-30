@@ -14,18 +14,3 @@ dialog{width:min(480px,94vw);border:0;border-radius:6px;padding:24px}.close{floa
 .row{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:10px 0}
 #toast{position:fixed;bottom:16px;right:16px;background:var(--ink);color:#fff;padding:12px 18px;border-radius:4px}#toast:empty{display:none}
 @media(max-width:640px){nav{order:5;width:100%;overflow-x:auto;white-space:nowrap}#search{order:4;flex-basis:100%}.logo{margin-right:auto}header{position:static}}
-:root{--accent:#f28c28;--moss:#2f6b3c}
-.top{background:var(--accent);color:#111;text-align:center;font-weight:600;padding:7px}
-header{background:var(--ink);color:#fff;border:0}header button{background:transparent;color:#fff;border-color:#555}nav a{text-decoration:none}nav a:hover{color:var(--accent)}
-.hero{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;min-height:540px;background:linear-gradient(90deg,#000c,#0003),url(img/hero.jpg) center/cover,#1d4a2a}
-.hero>div{flex:1 1 320px}.stage{display:flex;align-items:flex-end;justify-content:center}.stage .art{width:33%;max-width:240px}.stage .art:nth-child(2){width:42%;max-width:300px}
-.hero .btn{background:var(--accent);border-color:var(--accent);color:#111;font-weight:800}
-h2{font-size:1.9rem;font-weight:800;margin-top:0}
-.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px}.cats button{background:var(--soft);font-weight:600}.cats .art{width:100%;display:block}
-.goals{background:var(--moss);color:#fff;text-align:center}.goals button{margin:6px;padding:14px 24px;font-weight:600}
-#ofertas{background:var(--ink)}#ofertas>h2{color:var(--accent)}
-.grid .card{position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;transition:.25s}.card:hover{transform:translateY(-5px);border-color:var(--moss);box-shadow:0 12px 24px #0002}
-.card .art{width:100%;background:var(--soft);border-radius:8px}.card b{font-size:1.5rem;color:var(--moss)}.card .primary{margin-top:0}
-.off{position:absolute;top:10px;left:10px;background:var(--accent);padding:2px 9px;border-radius:4px;font-style:normal;font-weight:800;z-index:1}
-.card .fav{position:absolute;top:10px;right:10px;margin:0;color:#c0262d;z-index:1}
-dialog .art{width:60%;display:block;margin:auto}#demo{background:#fff3cd;margin:0;padding:10px 5%;text-align:center}

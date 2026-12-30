@@ -1,0 +1,12 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Criar conta | TwoFit</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Barlow+Condensed:ital,wght@1,800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="mobile.css"></head><body style="padding:0 14px">
+<main class="signup"><a href="index.html">← Voltar para a loja</a><h2>Criar conta</h2><form id="form">
+<label>Nome completo<input name="name" autocomplete="name" required></label>
+<label>CPF<input name="cpf" inputmode="numeric" maxlength="14" required></label>
+<label>E-mail<input name="email" type="email" autocomplete="email" required></label>
+<label>Telefone com DDD<input name="phone" type="tel" maxlength="15" required></label>
+<label>Data de nascimento<input name="birth" type="date" required></label>
+<label>Senha<input name="password" type="password" autocomplete="new-password" required></label>
+<label>Confirme a senha<input name="confirm" type="password" autocomplete="new-password" required></label>
+<button class="primary">Criar minha conta</button></form><p id="msg" role="alert"></p></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script src="cadastro.js"></script></body></html>

@@ -3,38 +3,23 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const brl = n => Number(n).toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
 const price = p => Number(p.promo_price ?? p.price);
-const CART_ICON = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h3l3 12h10l3-8H6M9 20h.01M17 20h.01"/></svg>';
-const DEMO = SUPABASE_URL.includes('SEU-PROJETO');
-const CATS = ['Whey Protein','Creatina','Pré-treino','Hipercalóricos','Vitaminas','Aminoácidos','Barras de proteína','Acessórios fitness'];
-const COLORS = ['#4a5d32','#2e3b24','#6b7f3a','#3d4f37','#8a8f4a','#566b4f','#6e5a3a','#38423a'];
-function art(id) {
-  const c = COLORS[id - 1] || COLORS[0], name = (CATS[id - 1] || '').split(' ')[0];
-  const shape = id == 7 ? `<rect x="20" y="70" width="160" height="70" rx="8" fill="${c}"/>`
-    : id == 8 ? `<rect x="80" y="18" width="40" height="24" rx="4" fill="#111"/><rect x="60" y="40" width="80" height="142" rx="16" fill="${c}"/>`
-    : `<rect x="55" y="22" width="90" height="28" rx="5" fill="#111"/><rect x="40" y="46" width="120" height="136" rx="18" fill="${c}"/>`;
-  return `<svg class="art" viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="186" rx="70" ry="7" opacity=".15"/>${shape}<rect x="68" y="56" width="13" height="112" rx="6" fill="#fff" opacity=".18"/><g fill="#fff" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800"><text x="100" y="100" font-size="22">TWOFIT</text><text x="100" y="124" font-size="14">${name}</text></g></svg>`;
-}
-const SEED = [[1,'Whey Concentrado Baunilha','900 g',149.9,129.9,4.7,40],[2,'Creatina Monohidratada','300 g',99.9,null,4.9,60],[3,'Pré-treino Frutas','300 g',119.9,99.9,4.4,18],[4,'Hipercalórico Chocolate','3 kg',139.9,null,4.3,9],[5,'Multivitamínico','60 cápsulas',59.9,null,4.6,15],[6,'BCAA 2:1:1','200 g',79.9,69.9,4.2,11],[7,'Barra de Proteína','12 un',89.9,null,4.5,22],[8,'Coqueteleira','600 ml',34.9,null,4.8,30]]
-  .map(([category_id,name,size,price,promo_price,rating,sold]) => ({id: category_id, category_id, name, size, price, promo_price, rating, sold, stock: 20, brand: 'Marca Demo', description: 'Produto de demonstração'}));
-let favs = JSON.parse(localStorage.getItem('twofit_fav') || '[]'), goal = '';
 let products = [], cart = JSON.parse(localStorage.getItem('twofit_cart') || '{}'), user = null, coupon = null;
-function toast(m) { const t = $('#toast'); ($('#modal').open ? $('#modal') : document.body).append(t); t.textContent = m; clearTimeout(t.timer); t.timer = setTimeout(() => t.textContent = '', 6000); }
+function toast(m) { const t = $('#toast'); t.textContent = m; clearTimeout(t.timer); t.timer = setTimeout(() => t.textContent = '', 4000); }
 function open(html) { $('#body').innerHTML = html; if (!$('#modal').open) $('#modal').showModal(); }
-const img = p => p.image_url ? `<img loading="lazy" src="${esc(p.image_url)}" alt="${esc(p.name)}">` : art(p.category_id);
-const card = p => `<article class="card">${p.promo_price ? `<em class="off">-${Math.round((1 - p.promo_price / p.price) * 100)}%</em>` : ''}<button class="fav" data-fav="${p.id}" aria-label="Favoritar" aria-pressed="${favs.includes(p.id)}">${favs.includes(p.id) ? '♥' : '♡'}</button>${img(p)}<h3>${esc(p.name)}</h3><small>${esc(p.brand)}, ${esc(p.size)}</small>
-<span class="desc">${esc(p.description)}</span><span>${p.rating ? '★ ' + p.rating : 'Sem avaliações'}</span><span>${p.promo_price ? `<s>${brl(p.price)}</s> ` : ''}<b>${brl(price(p))}</b></span>
-<small>${p.stock ? p.stock + ' em estoque' : 'Esgotado'}</small><button data-detail="${p.id}">Ver detalhes</button><button class="primary" data-add="${p.id}" ${p.stock ? '' : 'disabled'} aria-label="Adicionar ao carrinho">${CART_ICON} Adicionar</button></article>`;
+const img = p => p.image_url ? `<img loading="lazy" src="${esc(p.image_url)}" alt="${esc(p.name)}">` : '<div class="ph"></div>';
+const card = p => `<article class="card">${img(p)}<h3>${esc(p.name)}</h3><small>${esc(p.brand)}, ${esc(p.size)}</small>
+<span>${esc(p.description)}</span><span>${p.rating ? '★ ' + p.rating : 'Sem avaliações'}</span><span>${p.promo_price ? `<s>${brl(p.price)}</s> ` : ''}<b>${brl(price(p))}</b></span>
+<small>${p.stock ? p.stock + ' em estoque' : 'Esgotado'}</small><button data-detail="${p.id}">Ver detalhes</button><button class="primary" data-add="${p.id}" ${p.stock ? '' : 'disabled'}>Adicionar ao carrinho</button></article>`;
 
 function render() {
   const q = $('#search').value.toLowerCase(), c = $('#cat').value, b = $('#brand').value, m = $('#max').value;
-  const list = products.filter(p => (p.name + p.brand).toLowerCase().includes(q) && (!c || p.category_id == c) && (!b || p.brand === b) && (!m || price(p) <= m) && (!goal || goal.split(',').includes(String(p.category_id))) && (!$('#onlyFav').checked || favs.includes(p.id)))
+  const list = products.filter(p => (p.name + p.brand).toLowerCase().includes(q) && (!c || p.category_id == c) && (!b || p.brand === b) && (!m || price(p) <= m))
     .sort((x, y) => $('#sort').value === 'price' ? price(x) - price(y) : y.sold - x.sold);
   $('#all').innerHTML = list.map(card).join('');
   $('#status').textContent = list.length ? '' : 'Nenhum produto com esses filtros.';
 }
 async function load() {
-  const [p, c] = DEMO ? [{data: SEED}, {data: CATS.map((name, i) => ({id: i + 1, name}))}] : await Promise.all([db.from('products').select('*').eq('active', true), db.from('categories').select('*').order('id')]);
-  $('#demo').hidden = !DEMO;
+  const [p, c] = await Promise.all([db.from('products').select('*').eq('active', true), db.from('categories').select('*').order('id')]);
   if (p.error || c.error) return $('#status').textContent = 'Não foi possível carregar. Confira o config.js e o schema.sql.';
   products = p.data;
   const opt = (v, t) => `<option value="${esc(v)}">${esc(t)}</option>`;
@@ -44,13 +29,11 @@ async function load() {
   [$('#cat').value, $('#brand').value] = keep;
   $('#best').innerHTML = [...products].sort((a, b) => b.sold - a.sold).slice(0, 4).map(card).join('');
   $('#offers').innerHTML = products.filter(x => x.promo_price).map(card).join('');
-  $('#cats').innerHTML = c.data.map(x => `<button data-cat="${x.id}">${art(x.id)}<span>${esc(x.name)}</span></button>`).join('');
   render(); save();
 }
 function save() {
   localStorage.setItem('twofit_cart', JSON.stringify(cart));
-  const n = Object.values(cart).reduce((a, b) => a + b, 0);
-  document.querySelectorAll('.count').forEach(x => x.textContent = n);
+  $('#count').textContent = Object.values(cart).reduce((a, b) => a + b, 0);
 }
 function setQty(id, q) {
   const p = products.find(x => x.id == id);
@@ -112,21 +95,14 @@ document.addEventListener('submit', async e => {
   e.preventDefault();
   const d = Object.fromEntries(new FormData(e.target));
   const {error} = await db.from('profiles').update({name: d.name.trim(), phone: d.phone.replace(/\D/g, '')}).eq('id', user.id);
-  if (!error) await db.auth.updateUser({data: {name: d.name.trim()}});
   toast(error ? 'Confira o telefone e tente novamente.' : 'Dados salvos.');
 });
 document.addEventListener('click', async e => {
   const t = e.target.closest('button'); if (!t) return;
   const d = t.dataset;
-  if (DEMO && t.id === 'userBtn') return location.href = 'cadastro.html';
-  if (t.id === 'tabCart') return $('#cartBtn').click();
-  if (DEMO && ( t.id === 'buy' || t.id === 'apply')) return toast('Disponível depois de conectar o Supabase.');
-  if (d.fav) { const id = +d.fav; favs = favs.includes(id) ? favs.filter(x => x !== id) : [...favs, id]; localStorage.setItem('twofit_fav', JSON.stringify(favs)); return load(); }
-  if (d.cat || d.goal !== undefined) { $('#cat').value = d.cat || ''; goal = d.goal || ''; render(); return $('#loja').scrollIntoView(); }
   if (d.add) { setQty(d.add, (cart[d.add] || 0) + 1); toast('Produto adicionado ao carrinho.'); }
   else if (d.detail) { const p = products.find(x => x.id == d.detail); open(`${img(p).replace('<img', '<img style="max-width:100%"')}<h2>${esc(p.name)}</h2><p>${esc(p.brand)}, ${esc(p.size)}</p><p>${esc(p.description)}</p><p><b>${brl(price(p))}</b></p><button class="primary" data-add="${p.id}" ${p.stock ? '' : 'disabled'}>Adicionar ao carrinho</button>`); }
   else if (d.q) { setQty(d.q, +d.d ? cart[d.q] + +d.d : 0); showCart(); }
-  else if (d.auth === 'signup') location.href = 'cadastro.html';
   else if (d.auth) authForm(d.auth);
   else if (t.classList.contains('close') || t.id === 'keep') $('#modal').close();
   else if (t.id === 'cartBtn') showCart();
@@ -143,17 +119,9 @@ document.addEventListener('click', async e => {
     cart = {}; coupon = null; save(); $('#modal').close(); toast(`Pedido #${data} registrado, aguardando pagamento.`); load();
   }
 });
-$('#cat').addEventListener('input', () => goal = '');
-['onlyFav', 'search', 'cat', 'brand', 'max', 'sort'].forEach(id => $('#' + id).addEventListener('input', render));
+['search', 'cat', 'brand', 'max', 'sort'].forEach(id => $('#' + id).addEventListener('input', render));
 db.auth.onAuthStateChange((event, session) => {
-  user = session?.user ?? null; const first = (user?.user_metadata?.name || '').trim().split(' ')[0];
-  $('#uname').textContent = user ? first || 'Minha conta' : 'Entrar';
-  $('#hello').textContent = first ? `Olá, ${first}! Bom treino.` : ''; $('#hello').hidden = !first;
+  user = session?.user ?? null; $('#userBtn').textContent = user ? 'Minha conta' : 'Entrar';
   if (event === 'PASSWORD_RECOVERY') open(`<h2>Nova senha</h2><form data-mode="newpass">${field('password', 'Senha', 'password')}<button class="primary">Salvar senha</button></form>`);
 });
-const SLIDES = [['Seu treino pede constância. A gente cuida do suporte.','Suplementos para rotina, desempenho e recuperação.',[2,1,3]],
-  ['Energia para começar o treino.','Conheça os pré-treinos e a creatina.',[8,3,2]], ['Rotina cuidada dentro e fora da academia.','Vitaminas, aminoácidos e lanches práticos.',[6,5,7]]];
-let slide = 0;
-function showSlide() { const [t, s, ids] = SLIDES[slide++ % SLIDES.length]; $('#slogan').textContent = t; $('#sub').textContent = s; $('#stage').innerHTML = ids.map(art).join(''); }
-showSlide(); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(showSlide, 6000);
 save(); load();
